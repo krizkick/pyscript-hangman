@@ -6,13 +6,23 @@ liste = {"test": "grønn"}
 feil= {"forsøk" : 0,
        "bokstav": []}
 
+@when("keydown", "#bokstav")
+def klikk_enter(event):
+    if event.key == "Enter":
+        event.preventDefault()
+        start_runde()
+
 @when("click", "#start-spill")
-def Start_runde(event):
+def klikk_knapp(event):
+    start_runde()
+
+def start_runde():
     global runde_status, feil
     if runde_status == "igang":
         input_text = document.getElementById("bokstav")
         bokstav = input_text.value.lower()
         input_text.value = ""
+        input_text.focus()
         if bokstav == "":
             return
 
@@ -48,6 +58,7 @@ def Start_runde(event):
         #bytter navn på knapp og tittel
         document.getElementById("start-spill").innerText = "Gjett"
         document.getElementById("tittel").innerText = "Hangman"
+        document.getElementById("bokstav").focus()
         #resetter feil ordbok
         feil["forsøk"] = 0
         feil["bokstav"] = []
